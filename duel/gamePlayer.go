@@ -47,6 +47,7 @@ func (p *Player) Reset() {
 func (p *Player) init() {
 	p.Kills = 0
 	p.Deaths = 0
+	p.Combo = 0
 	p.IsAlive = false
 	p.IsValid = true
 	p.Score = 0
