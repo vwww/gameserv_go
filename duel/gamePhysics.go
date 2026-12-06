@@ -138,6 +138,10 @@ func (g *Game) checkCollision(a, b *Player, aCn, bCn int) {
 }
 
 func (g *Game) spawnPlayer(p *Player) {
+	p.M = PL_MASS_START
+	p.R = PL_RAD_START
+	p.BotDivider = 0
+
 BRUTE_FORCE_SPAWN_POS:
 	for i := 0; i < 256; i++ {
 		p.O.X = rand.Float64() * MAX_W
@@ -145,7 +149,7 @@ BRUTE_FORCE_SPAWN_POS:
 
 		for j := range g.players {
 			pp := &g.players[j]
-			if collide(p, pp) {
+			if pp.IsAlive && collide(p, pp) {
 				continue BRUTE_FORCE_SPAWN_POS
 			}
 		}
@@ -154,10 +158,7 @@ BRUTE_FORCE_SPAWN_POS:
 
 	p.D.X = p.O.X
 	p.D.Y = p.O.Y
-	p.M = PL_MASS_START
-	p.R = PL_RAD_START
 	p.IsAlive = true
-	p.BotDivider = 0
 }
 
 // PhysicsFrame applies physics by moving all objects for a time increment of PHYS_TIME.
